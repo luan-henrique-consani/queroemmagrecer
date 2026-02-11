@@ -1,0 +1,79 @@
+# Regras do Projeto - App Cutting 60 Dias
+
+## Objetivo
+Aplicativo pessoal para acompanhamento de emagrecimento com foco em simplicidade, clareza e funcionalidade.
+
+---
+
+## Regras Gerais
+
+1. O código deve ser:
+   - Simples
+   - Organizado
+   - Modular
+   - Comentado
+
+2. Separar responsabilidades:
+   - /screens
+   - /components
+   - /utils
+   - /storage
+   - /types
+
+3. Nunca misturar lógica de cálculo com UI.
+   Toda regra matemática deve estar em /utils.
+
+4. Persistência:
+   - Usar AsyncStorage
+   - Salvar peso como array:
+     [
+       { date: string, weight: number }
+     ]
+
+5. Cálculos obrigatórios:
+
+   Percentual da meta:
+   ((peso_inicial - peso_atual) / (peso_inicial - meta)) * 100
+
+   Média móvel:
+   Média dos últimos 7 registros.
+
+   Tendência:
+   Comparar média da semana atual com anterior.
+
+6. Interface:
+   - Minimalista
+   - Fundo claro
+   - Tipografia limpa
+   - Sem excesso de cores
+   - Foco em dados
+
+7. Performance:
+   - Evitar re-render desnecessário
+   - Usar useMemo para cálculos
+
+8. Escopo:
+   - Não adicionar autenticação
+   - Não adicionar backend
+   - Não adicionar funcionalidades extras
+
+---
+
+## Estrutura Esperada
+
+/src
+  /components
+  /screens
+  /utils
+  /storage
+  /types
+
+---
+
+## Padrão de Código
+
+- TypeScript obrigatório
+- Funções puras em utils
+- Componentes funcionais
+- Uso de hooks
+- Nomes descritivos
